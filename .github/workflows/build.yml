@@ -78,7 +78,7 @@ jobs:
 
             - name: Run CMake
               run: |
-                  cmake -S./extension -B./build ${{ matrix.additional-configure }}
+                  cmake -S. -B./build ${{ matrix.additional-configure }}
                   cmake --build ./build -j 4 ${{ matrix.additional-build }}
 
             - name: Upload
