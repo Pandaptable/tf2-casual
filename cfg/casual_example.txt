@@ -1,0 +1,18 @@
+"casual"
+{
+	"map"			"ctf_2fort"
+	"match_group"	"casual" // "competitive" requires a full 6v6 match!
+	"mission"		"mvm_coaltown_expert1" // Only used if "match_group" is set to "mvm"/"bootcamp" or "mannup"
+	"players"
+	{
+		// Simple example using just SteamID and Name
+		"76561197960287930"		"Gaben"
+
+		// If you want to specify a party
+		"76561197960265729"
+		{
+			"name"		"LarryUmelmahay"
+			"party"		"1" // All players with the same value are in the same party, therefore same team
+		}
+	}
+}
