@@ -98,7 +98,7 @@ REGISTER_MATCHMAKING_JOB(CMsgGameServerMatchmakingStatus, k_EMsgGCGameServerMatc
 				CTFLobbyPlayerProto                          *pPlayer = MatchmakingLobby()->FindPlayer(p.steam_id());
 				if (!pPlayer)
 				{
-					Warning("[k_EMsgGCGameServerMatchmakingStatus] Server sent unknown player %llu\n", p.steam_id());
+					Warning("[k_EMsgGCGameServerMatchmakingStatus] Server sent unknown player %" PRIu64 "\n", p.steam_id());
 
 					CSOTFParty *party = MatchmakingParty()->FindParty(p.steam_id());
 					if (party)
@@ -120,7 +120,7 @@ REGISTER_MATCHMAKING_JOB(CMsgGameServerMatchmakingStatus, k_EMsgGCGameServerMatc
 					}
 					default:
 					{
-						Warning("[k_EMsgGCGameServerMatchmakingStatus] Server sent unknown player connect state for %llu\n", p.steam_id());
+						Warning("[k_EMsgGCGameServerMatchmakingStatus] Server sent unknown player connect state for %" PRIu64 "\n", p.steam_id());
 						break;
 					}
 				}
@@ -139,7 +139,7 @@ REGISTER_MATCHMAKING_JOB(CMsgGameServerMatchmakingStatus, k_EMsgGCGameServerMatc
 
 REGISTER_MATCHMAKING_JOB(CMsgGCQuestObjective_PointsChange, k_EMsgGCQuestObjective_PointsChange)
 {
-	Msg("[k_EMsgGCQuestObjective_PointsChange] Client %llu progressed mission %llu\n", body.owner_steamid(), body.quest_id());
+	Msg("[k_EMsgGCQuestObjective_PointsChange] Client%" PRIu64 " progressed mission %" PRIu64 "\n", body.owner_steamid(), body.quest_id());
 
 	// Not sure on the details, just send back the exact same message
 	GameCoordinatorProxy()->SendMessageToServer(k_EMsgGCQuestObjective_PointsChange, body);
@@ -160,7 +160,7 @@ REGISTER_MATCHMAKING_JOB(CMsgGCQuestObjective_PointsChange, k_EMsgGCQuestObjecti
 REGISTER_MATCHMAKING_JOB(CMsgGC_TFVoteKickPlayerRequest, k_EMsgGCVoteKickPlayerRequest)
 {
 	const std::string &reasonStr = TFVoteKickReason_Name(body.reason());
-	Msg("[k_EMsgGCVoteKickPlayerRequest] %llu is kicking %llu: %s\n", body.voter_id(), body.target_id(), reasonStr.c_str());
+	Msg("[k_EMsgGCVoteKickPlayerRequest] %" PRIu64 " is kicking %" PRIu64 ": %s\n", body.voter_id(), body.target_id(), reasonStr.c_str());
 
 	CMsgGC_VoteKickPlayerRequestResponse response;
 	response.set_allowed(true); // We allow everyone to kick everyone
@@ -174,7 +174,7 @@ REGISTER_MATCHMAKING_JOB(CMsgGC_TFVoteKickPlayerRequest, k_EMsgGCVoteKickPlayerR
 REGISTER_MATCHMAKING_JOB(CMsgProcessMatchVoteKick, k_EMsgGC_ProcessMatchVoteKick)
 {
 	const std::string &reasonStr = TFVoteKickReason_Name(body.reason());
-	Msg("[k_EMsgGC_ProcessMatchVoteKick] %llu is kicking %llu: %s - Vote %s with %d votes\n", body.initiator_steam_id(), body.target_steam_id(), reasonStr.c_str(), body.default_pass() ? "passed" : "failed", body.votes_size());
+	Msg("[k_EMsgGC_ProcessMatchVoteKick] %" PRIu64 " is kicking %" PRIu64 ": %s - Vote %s with %d votes\n", body.initiator_steam_id(), body.target_steam_id(), reasonStr.c_str(), body.default_pass() ? "passed" : "failed", body.votes_size());
 
 	CMsgProcessMatchVoteKickResponse response;
 	response.set_rip(body.default_pass()); // We just let the vote majority decide
@@ -186,7 +186,7 @@ REGISTER_MATCHMAKING_JOB(CMsgPlayerLeftMatch, k_EMsgGCPlayerLeftMatch)
 {
 	const std::string &reasonStr = TFMatchLeaveReason_Name(body.leave_reason());
 	int                xpEarned  = CalculateXPEarned(body.xp_breakdown());
-	Msg("[k_EMsgGCPlayerLeftMatch] %llu has left %s and earned %d xp\n", body.steam_id(), reasonStr.c_str(), xpEarned);
+	Msg("[k_EMsgGCPlayerLeftMatch] %" PRIu64 " has left %s and earned %d xp\n", body.steam_id(), reasonStr.c_str(), xpEarned);
 
 	MatchmakingLobby()->RemovePlayer(body.steam_id());
 	CSOTFParty *party = MatchmakingParty()->FindParty(body.steam_id());
@@ -201,7 +201,7 @@ REGISTER_MATCHMAKING_JOB(CMsgPlayerLeftMatch, k_EMsgGCPlayerLeftMatch)
 
 REGISTER_MATCHMAKING_JOB(CMsgGCNewMatchForLobbyRequest, k_EMsgGC_NewMatchForLobbyRequest)
 {
-	Msg("[k_EMsgGC_NewMatchForLobbyRequest] Server is requesting a new match for lobby %llu\n", body.lobby_id());
+	Msg("[k_EMsgGC_NewMatchForLobbyRequest] Server is requesting a new match for lobby %" PRIu64 "\n", body.lobby_id());
 
 	// This only ever comes after match end map vote has completed, which is exclusive to Casual mode
 	if (!IsMatchGroupCasual(MatchmakingLobby()->GetMatchGroup()))
@@ -260,7 +260,7 @@ REGISTER_MATCHMAKING_JOB(CMsgGC_Match_Result, k_EMsgGC_Match_Result)
 	for (int i = 0; i < size; i++)
 	{
 		const CMsgGC_Match_Result_Player &player = body.players(i);
-		Msg("- %llu: %d XP\n", player.steam_id(), CalculateXPEarned(player.xp_breakdown()));
+		Msg("- %" PRIu64 ": %d XP\n", player.steam_id(), CalculateXPEarned(player.xp_breakdown()));
 	}
 
 	// We would distribute XP to clients here but since this is server side only we just do nothing
@@ -273,7 +273,7 @@ REGISTER_MATCHMAKING_JOB(CMsgGC_Match_Result, k_EMsgGC_Match_Result)
 
 REGISTER_MATCHMAKING_JOB(CMsgGameServerKickingLobby, k_EMsgGCGameServerKickingLobby)
 {
-	Msg("[k_EMsgGCGameServerKickingLobby] Server is kicking lobby %llu\n", body.lobby_id());
+	Msg("[k_EMsgGCGameServerKickingLobby] Server is kicking lobby %" PRIu64 "\n", body.lobby_id());
 
 	MatchmakingLobby()->Remove();
 	MatchmakingParty()->RemoveAll();
@@ -294,7 +294,7 @@ REGISTER_MATCHMAKING_JOB(CMsgGCChangeMatchPlayerTeamsRequest, k_EMsgGC_ChangeMat
 		CTFLobbyPlayerProto *pPlayer = MatchmakingLobby()->FindPlayer(change.member_id());
 		if (!pPlayer)
 		{
-			Warning("[k_EMsgGC_ChangeMatchPlayerTeamsRequest] Server sent unknown player %llu\n", change.member_id());
+			Warning("[k_EMsgGC_ChangeMatchPlayerTeamsRequest] Server sent unknown player %" PRIu64 "\n", change.member_id());
 			continue;
 		}
 
