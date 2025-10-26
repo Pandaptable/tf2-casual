@@ -1,17 +1,14 @@
-#include "gc.h"
+#include "protobufs.h" // MUST BE FIRST
+
 #include "extension.h"
+#include "gc.h"
 #include "helpers.h"
 #include "matchmaking.h"
 #include "steam/isteamgamecoordinator.h"
 #include <CDetour/detours.h>
 #include <IBinTools.h>
-#include <base_gcmessages.pb.h>
-#include <econ_gcmessages.pb.h>
-#include <gcsdk_gcmessages.pb.h>
-#include <gcsystemmsgs.pb.h>
 #include <sm_argbuffer.h>
 #include <steam/steam_gameserver.h>
-#include <tf_gcmessages.pb.h>
 #include <utility>
 
 // Thank you Windows

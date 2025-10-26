@@ -1,11 +1,11 @@
 #pragma once
 
+#include "protobufs.h" // MUST BE FIRST
+
 #include "steam/isteamgamecoordinator.h"
 #include <CDetour/detours.h>
 #include <chrono>
-#include <google/protobuf/message.h>
 #include <memory>
-#include <steammessages.pb.h>
 #include <vector>
 
 const constexpr inline uint32_t k_EMsgProtoBufFlag = 0x80000000;

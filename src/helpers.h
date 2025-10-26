@@ -1,10 +1,9 @@
 #pragma once
 
+#include "protobufs.h" // MUST BE FIRST
+
 #include "extension.h"
 #include <fmtstr.h>
-#include <gcsdk_gcmessages.pb.h>
-#include <gcsystemmsgs.pb.h>
-#include <google/protobuf/message.h>
 #include <iserver.h>
 #include <itemschema.h>
 #include <iterator>
@@ -13,9 +12,7 @@
 #include <numeric>
 #include <random>
 #include <steam/steam_gameserver.h>
-#include <steammessages.pb.h>
 #include <string>
-#include <tf_gcmessages.pb.h>
 #include <type_traits>
 
 // Thanks Windows

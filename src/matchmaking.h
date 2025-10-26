@@ -1,12 +1,12 @@
 #pragma once
 
+#include "protobufs.h" // MUST BE FIRST
+
 #include "gc.h"
 #include <convar.h>
 #include <cstdint>
 #include <functional>
-#include <google/protobuf/message.h>
 #include <platform.h>
-#include <steammessages.pb.h>
 #include <unordered_map>
 #include <vector>
 

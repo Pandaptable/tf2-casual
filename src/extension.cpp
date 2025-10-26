@@ -1,3 +1,5 @@
+#include "protobufs.h" // MUST BE FIRST
+
 #include "extension.h"
 #include "gc.h"
 #include "itemschema.h"

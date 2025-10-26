@@ -1,9 +1,10 @@
 #pragma once
 
+#include "protobufs.h" // MUST BE FIRST
+
 #include <functional>
 #include <memory>
 #include <steam/steam_gameserver.h>
-#include <tf_gcmessages.pb.h>
 #include <vector>
 
 class CMatchmakingParty

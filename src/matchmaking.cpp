@@ -1,19 +1,17 @@
-#include "matchmaking.h"
+#include "protobufs.h" // MUST BE FIRST
+
 #include "extension.h"
 #include "gc.h"
 #include "helpers.h"
 #include "itemschema.h"
+#include "matchmaking.h"
 #include "matchmaking_lobby.h"
 #include "matchmaking_party.h"
 #include <chrono>
-#include <econ_gcmessages.pb.h>
 #include <filesystem.h>
-#include <gcsdk_gcmessages.pb.h>
-#include <gcsystemmsgs.pb.h>
 #include <limits>
 #include <optional>
 #include <random>
-#include <tf_gcmessages.pb.h>
 #include <utlbuffer.h>
 #include <vector>
 
