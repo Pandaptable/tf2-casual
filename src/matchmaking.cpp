@@ -102,7 +102,7 @@ REGISTER_MATCHMAKING_JOB(CMsgGameServerMatchmakingStatus, k_EMsgGCGameServerMatc
 
 					CSOTFParty *party = MatchmakingParty()->FindParty(p.steam_id());
 					if (party)
-						MatchmakingParty()->RemoveParty(party->party_id());
+						MatchmakingParty()->RemoveMember(*party, p.steam_id());
 					continue;
 				}
 
