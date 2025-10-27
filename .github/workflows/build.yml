@@ -89,3 +89,12 @@ jobs:
                   path: |
                       ${{ github.workspace }}/build/Release/tf2-casual.ext.dll
                       ${{ github.workspace }}/build/tf2-casual.ext.so
+
+            - name: Release
+              uses: softprops/action-gh-release@v2
+              if: github.ref_type == 'tag'
+              with:
+                  fail_on_unmatched_files: false
+                  files: |
+                      ${{ github.workspace }}/build/Release/tf2-casual.ext.dll
+                      ${{ github.workspace }}/build/tf2-casual.ext.so

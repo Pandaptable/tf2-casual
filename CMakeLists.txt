@@ -23,6 +23,12 @@ add_library(tf2-casual SHARED
 	${PROTO_CC_FILES}
 )
 
+message(STATUS "GITHUB_REF_TYPE = $ENV{GITHUB_REF_TYPE}")
+message(STATUS "GITHUB_REF_NAME = $ENV{GITHUB_REF_NAME}")
+if("$ENV{GITHUB_REF_TYPE}" STREQUAL "tag" AND NOT "$ENV{GITHUB_REF_NAME}" STREQUAL "")
+	target_compile_definitions(tf2-casual PUBLIC SMEXT_CONF_VERSION="$ENV{GITHUB_REF_NAME}")
+endif()
+
 target_include_directories(tf2-casual PUBLIC
 	src
 )

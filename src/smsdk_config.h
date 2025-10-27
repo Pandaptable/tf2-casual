@@ -3,7 +3,9 @@
 
 #define SMEXT_CONF_NAME "tf2-casual"
 #define SMEXT_CONF_DESCRIPTION "Telling the server it is a official Casual server"
-#define SMEXT_CONF_VERSION "1.0.0.0"
+#ifndef SMEXT_CONF_VERSION
+#define SMEXT_CONF_VERSION "dev"
+#endif
 #define SMEXT_CONF_AUTHOR "BeepIsla"
 #define SMEXT_CONF_URL "http://github.com/BeepIsla/"
 #define SMEXT_CONF_LOGTAG "TF2CASUAL"
