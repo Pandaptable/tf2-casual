@@ -521,7 +521,7 @@ CON_COMMAND(sm_casual_match_add_player, "Add a player to a match")
 	}
 
 	TF_GC_TEAM team = MatchmakingLobby()->GetWeakTeam();
-	if (args.ArgC() >= 3)
+	if (args.ArgC() > 3)
 	{
 		CSteamID friendSteamID;
 		friendSteamID.SetFromUint64(Q_atoui64(args[3]));
@@ -547,6 +547,11 @@ CON_COMMAND(sm_casual_match_add_player, "Add a player to a match")
 
 		team = pLeader->team();
 		MatchmakingParty()->AddMember(*pParty, steamID);
+	}
+	else
+	{
+		// Every player needs to be part of a party
+		MatchmakingParty()->CreateParty(steamID);
 	}
 
 	MatchmakingLobby()->CreatePlayer(steamID, args[2], team);
