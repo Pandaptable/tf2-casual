@@ -153,6 +153,10 @@ CTFLobbyPlayerProto &CMatchmakingLobby::CreatePlayer(CSteamID steamID, const cha
 	player->set_normalized_rating(0.0); // Used for auto balance
 	player->set_rank(100);
 	player->set_chat_suspension(false);
+
+	if (sendUpdate)
+		GameCoordinatorProxy()->UpdateSO(m_lobby);
+
 	return *player;
 }
 
