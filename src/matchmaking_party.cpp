@@ -80,6 +80,8 @@ CSOTFPartyMember &CMatchmakingParty::AddMember(CSOTFParty &party, CSteamID steam
 		SetPartyActivity(party, lobby);
 	}
 
+	party.add_member_ids(steamID.ConvertToUint64());
+
 	if (sendUpdate)
 		GameCoordinatorProxy()->UpdateSO(party);
 	return *member;
