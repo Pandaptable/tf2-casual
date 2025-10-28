@@ -574,12 +574,15 @@ CON_COMMAND(sm_casual_match_remove_player, "Remove a player from a match, this i
 		return;
 	}
 
-	CTFLobbyPlayerProto *pLeader = MatchmakingLobby()->FindPlayer(steamID);
-	if (!pLeader)
+	CTFLobbyPlayerProto *pPlayer = MatchmakingLobby()->FindPlayer(steamID);
+	if (!pPlayer)
 	{
 		Msg("SteamID64 %llu is not in this match\n", steamID.ConvertToUint64());
 		return;
 	}
 
 	MatchmakingLobby()->RemovePlayer(steamID);
+	CSOTFParty *pParty = MatchmakingParty()->FindParty(steamID);
+	if (pParty)
+		MatchmakingParty()->RemoveMember(*pParty, steamID);
 }
