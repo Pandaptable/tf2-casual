@@ -9,6 +9,7 @@
 #include "matchmaking_party.h"
 #include <chrono>
 #include <filesystem.h>
+#include <igameevents.h>
 #include <limits>
 #include <optional>
 #include <random>
@@ -16,6 +17,7 @@
 #include <vector>
 
 ConVar sm_casual_mm_debug("sm_casual_mm_debug", "0", FCVAR_NONE, "If non-zero will log matchmaking behaviour");
+ConVar sm_casual_mm_force_connection_source("sm_casual_mm_force_connection_source", "matchmaking", FCVAR_NONE, "Forcefully sets the connection source, ignored if empty. In regular matchmaking players connect using 'connect IP:PORT matchmaking'.");
 
 bool CTFMatchmaking::HandleMessageFromServer(uint32_t unMsgType, const void *pubData, uint32_t cubData)
 {
@@ -41,6 +43,31 @@ bool CTFMatchmaking::HandleMessageFromServer(uint32_t unMsgType, const void *pub
 void CTFMatchmaking::RegisterJob(uint32_t msgType, JobCallback callback)
 {
 	m_jobs[msgType].push_back(callback);
+}
+
+void CTFMatchmaking::OnClientPutInServer(int client)
+{
+	const char *pszConnectionSource = sm_casual_mm_force_connection_source.GetString();
+	if (!pszConnectionSource || pszConnectionSource[0] == '\0')
+		return;
+
+	IServer *pServer = engine->GetIServer();
+	if (!pServer)
+		return;
+
+	IClient *pClient = pServer->GetClient(client - 1);
+	if (!pClient)
+		return;
+
+	extern IGameEventManager2 *gameeventmanager;
+	IGameEvent                *pEvent = gameeventmanager->CreateEvent("client_beginconnect");
+	if (!pEvent)
+		return;
+	pEvent->SetString("source", pszConnectionSource);
+
+	// Copied from https://github.com/alliedmodders/sourcemod/blob/c9ee066a1d10f8f8111efdf7dec01810df7f37b6/core/EventManager.cpp#L365
+	IGameEventListener2 *pGameClient = reinterpret_cast<IGameEventListener2 *>(reinterpret_cast<intptr_t>(pClient) - sizeof(void *));
+	pGameClient->FireGameEvent(pEvent);
 }
 
 CTFMatchmaking *TFMatchmaking()

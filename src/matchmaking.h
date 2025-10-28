@@ -99,6 +99,7 @@ private:
 public:
 	bool HandleMessageFromServer(uint32_t unMsgType, const void *pubData, uint32_t cubData);
 	void RegisterJob(uint32_t msgType, JobCallback callback);
+	void OnClientPutInServer(int client);
 };
 
 CTFMatchmaking *TFMatchmaking();

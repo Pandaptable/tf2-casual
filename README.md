@@ -11,7 +11,7 @@ Valve server binaries and community server binaries are the same, this means all
 
 The best way to enable it is to fake a matchmaker backend for our community server, resulting in it acting like a Valve Casual server. This is the most hands-off approach causing the server to handle everything **the exact same way** a Valve server would.
 
-Some UI elements on the client will be wrong, this is because the server doesn't have full control over what the client sees, instead the client uses some GC data to set things like competitive high skill door texture, the UI size for the player list, etc. This has no impact on server functionality but keep that in mind if you see things slightly different compared to regular matches. This is also the reason why you **must** connect using `connect IP:PORT matchmaking`.
+Some UI elements on the client will be wrong, this is because the server doesn't have full control over what the client sees, instead the client uses some GC data to set things like competitive high skill door texture, the UI size for the player list, etc. This has no impact on server functionality but keep that in mind if you see things slightly different compared to regular matches.
 
 ## Usage
 
@@ -20,7 +20,7 @@ Some UI elements on the client will be wrong, this is because the server doesn't
 3. Start the server with the following [`autoexec.cfg`](./cfg/autoexec.cfg) as a base
 4. Create a match definition see the [cfg/casual_example.txt](./cfg/casual_example.txt) file
 5. Start a match using `sm_casual_match_create cfg/casual_example.txt`
-6. Connect using `connect IP:PORT matchmaking`. The `matchmaking` part is required for some client-side UI things, it does not affect the server in any way
+6. Connect using `connect IP:PORT`
 
 > [!IMPORTANT]
 > Setting `sv_password` will forcefully reset `tf_mm_servermode`!
@@ -40,6 +40,7 @@ _(I don't like AMBuild)_
 -   `sm_casual_gc_delay 500`: Fake delay in milliseconds to simulate network latency
 -   `sm_casual_gc_fake_down 0`: If non-zero we will tell the server the GC is down
 -   `sm_casual_mm_debug 0`: If non-zero will log matchmaking behaviour
+-   `sm_casual_mm_force_connection_source matchmaking`: Forcefully sets the connection source, ignored if empty. In regular matchmaking players connect using 'connect IP:PORT matchmaking'.
 
 ---
 

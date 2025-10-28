@@ -17,8 +17,7 @@ public:
 #endif
 
 public: // IClientListener
-	virtual bool InterceptClientConnect(int client, char *error, size_t maxlength) override;
-	virtual void OnClientDisconnecting(int client) override;
+	virtual void OnClientPutInServer(int client) override;
 
 public: // IConCommandBaseAccessor
 	virtual bool RegisterConCommandBase(ConCommandBase *pCommand) override;

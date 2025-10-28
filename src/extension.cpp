@@ -3,11 +3,14 @@
 #include "extension.h"
 #include "gc.h"
 #include "itemschema.h"
+#include "matchmaking.h"
 #include "natives.h"
 #include "steam/isteamgamecoordinator.h"
 #include <CDetour/detours.h>
 #include <IBinTools.h>
 #include <filesystem.h>
+#include <igameevents.h>
+#include <iserver.h>
 #include <steam/steam_gameserver.h>
 
 // Thank you Windows
@@ -18,8 +21,9 @@
 TF2Casual g_TF2Casual;
 SMEXT_LINK(&g_TF2Casual);
 
-IGameConfig *g_pGameConfig = nullptr;
-IBinTools   *g_pBinTools   = nullptr;
+IGameConfig        *g_pGameConfig    = nullptr;
+IBinTools          *g_pBinTools      = nullptr;
+IGameEventManager2 *gameeventmanager = nullptr;
 
 static void OnGameFrame(bool simulating)
 {
@@ -77,19 +81,16 @@ bool TF2Casual::SDK_OnMetamodLoad(ISmmAPI *ismm, char *error, size_t maxlen, boo
 {
 	GET_V_IFACE_CURRENT(GetEngineFactory, engine, IVEngineServer, INTERFACEVERSION_VENGINESERVER);
 	GET_V_IFACE_CURRENT(GetEngineFactory, g_pCVar, ICvar, CVAR_INTERFACE_VERSION);
+	GET_V_IFACE_CURRENT(GetEngineFactory, gameeventmanager, IGameEventManager2, INTERFACEVERSION_GAMEEVENTSMANAGER2);
 	GET_V_IFACE_CURRENT(GetFileSystemFactory, g_pFullFileSystem, IFileSystem, FILESYSTEM_INTERFACE_VERSION);
 
 	ConVar_Register(FCVAR_NONE, this);
 	return true;
 }
 
-bool TF2Casual::InterceptClientConnect(int client, char *error, size_t maxlength)
+void TF2Casual::OnClientPutInServer(int client)
 {
-	return true;
-}
-
-void TF2Casual::OnClientDisconnecting(int client)
-{
+	TFMatchmaking()->OnClientPutInServer(client);
 }
 
 bool TF2Casual::RegisterConCommandBase(ConCommandBase *pVar)
