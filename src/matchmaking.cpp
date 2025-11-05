@@ -394,7 +394,7 @@ CON_COMMAND(sm_casual_match_create, "Creates a new match, see 'cfg/casual_exampl
 	KeyValuesAD pKV("casual");
 	if (!pKV->LoadFromFile(g_pFullFileSystem, args[1], "GAME"))
 	{
-		Msg("Failed to parse %s", args[1]);
+		Msg("Failed to parse %s\n", args[1]);
 		return;
 	}
 
