@@ -166,7 +166,7 @@ REGISTER_MATCHMAKING_JOB(CMsgGameServerMatchmakingStatus, k_EMsgGCGameServerMatc
 
 REGISTER_MATCHMAKING_JOB(CMsgGCQuestObjective_PointsChange, k_EMsgGCQuestObjective_PointsChange)
 {
-	Msg("[k_EMsgGCQuestObjective_PointsChange] Client%" PRIu64 " progressed mission %" PRIu64 "\n", body.owner_steamid(), body.quest_id());
+	Msg("[k_EMsgGCQuestObjective_PointsChange] Client %" PRIu64 " progressed mission %" PRIu64 "\n", body.owner_steamid(), body.quest_id());
 
 	// Not sure on the details, just send back the exact same message
 	GameCoordinatorProxy()->SendMessageToServer(k_EMsgGCQuestObjective_PointsChange, body);
@@ -541,7 +541,7 @@ CON_COMMAND(sm_casual_match_add_player, "Add a player to a match")
 		CTFLobbyPlayerProto *pLeader = MatchmakingLobby()->FindPlayer(pParty->leader_id());
 		if (!pLeader)
 		{
-			Msg("SteamID64 %llu is in party %llu but the leader is not in the match?\n", friendSteamID.ConvertToUint64(), pParty->leader_id());
+			Msg("SteamID64 %llu is in party %" PRIu64 " but the leader is not in the match?\n", friendSteamID.ConvertToUint64(), pParty->leader_id());
 			return;
 		}
 
