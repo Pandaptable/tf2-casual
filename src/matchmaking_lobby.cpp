@@ -25,7 +25,7 @@ void CMatchmakingLobby::Create(ETFMatchGroup matchGroup, bool sendUpdate)
 		Warning("Trying to create a lobby but Server IP is invalid (FakeIP pending?)\n");
 
 	m_lobby.set_lobby_id(++s_LobbyID);
-	m_lobby.set_server_id(SteamGameServer_GetSteamID());
+	m_lobby.set_server_id(SteamGameServer()->GetSteamID().ConvertToUint64());
 	m_lobby.set_state(CSOTFGameServerLobby_State_SERVERSETUP);
 	m_lobby.set_connect(CUtlNetAdrRender(addr).String());
 	m_lobby.set_game_state(TF_GC_GAMESTATE_STATE_INIT);

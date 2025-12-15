@@ -223,15 +223,17 @@ void CGameCoordinatorProxy::CreateSO(const google::protobuf::Message &msg)
 	if (typeID <= -1)
 		return;
 
+	CSteamID steamID = SteamGameServer()->GetSteamID();
+
 	CMsgSOSingleObject body;
-	body.set_owner(SteamGameServer_GetSteamID());
+	body.set_owner(steamID.ConvertToUint64());
 	body.set_type_id(typeID);
 	msg.SerializeToString(body.mutable_object_data());
 	body.set_version(GetRandomNumber<uint64_t>());
 	if (CMsgSOIDOwner *owner = body.mutable_owner_soid())
 	{
 		owner->set_type(1);
-		owner->set_id(SteamGameServer_GetSteamID());
+		owner->set_id(steamID.ConvertToUint64());
 	}
 	GameCoordinatorProxy()->SendMessageToServer(k_ESOMsg_Create, body);
 }
@@ -242,15 +244,17 @@ void CGameCoordinatorProxy::UpdateSO(const google::protobuf::Message &msg)
 	if (typeID <= -1)
 		return;
 
+	CSteamID steamID = SteamGameServer()->GetSteamID();
+
 	CMsgSOSingleObject body;
-	body.set_owner(SteamGameServer_GetSteamID());
+	body.set_owner(steamID.ConvertToUint64());
 	body.set_type_id(typeID);
 	msg.SerializeToString(body.mutable_object_data());
 	body.set_version(GetRandomNumber<uint64_t>());
 	if (CMsgSOIDOwner *owner = body.mutable_owner_soid())
 	{
 		owner->set_type(1);
-		owner->set_id(SteamGameServer_GetSteamID());
+		owner->set_id(steamID.ConvertToUint64());
 	}
 	GameCoordinatorProxy()->SendMessageToServer(k_ESOMsg_Update, body);
 }
@@ -261,15 +265,17 @@ void CGameCoordinatorProxy::DeleteSO(const google::protobuf::Message &msg)
 	if (typeID <= -1)
 		return;
 
+	CSteamID steamID = SteamGameServer()->GetSteamID();
+
 	CMsgSOSingleObject body;
-	body.set_owner(SteamGameServer_GetSteamID());
+	body.set_owner(steamID.ConvertToUint64());
 	body.set_type_id(typeID);
 	msg.SerializeToString(body.mutable_object_data());
 	body.set_version(GetRandomNumber<uint64_t>());
 	if (CMsgSOIDOwner *owner = body.mutable_owner_soid())
 	{
 		owner->set_type(1);
-		owner->set_id(SteamGameServer_GetSteamID());
+		owner->set_id(steamID.ConvertToUint64());
 	}
 	GameCoordinatorProxy()->SendMessageToServer(k_ESOMsg_Destroy, body);
 }
