@@ -18,6 +18,7 @@ FetchContent_Declare(
 	protobuf
 	GIT_REPOSITORY https://github.com/protocolbuffers/protobuf.git
 	GIT_TAG        v27.2
+	GIT_SHALLOW    1
 )
 FetchContent_MakeAvailable(protobuf)
 
@@ -26,6 +27,7 @@ FetchContent_Declare(
 	valveprotobuf
 	GIT_REPOSITORY https://github.com/SteamDatabase/Protobufs.git
 	GIT_TAG        master
+	GIT_SHALLOW    1
 )
 FetchContent_MakeAvailable(valveprotobuf)
 

@@ -5,18 +5,21 @@ FetchContent_Declare(
 	metamod
 	GIT_REPOSITORY https://github.com/alliedmodders/metamod-source.git
 	GIT_TAG        master
+	GIT_SHALLOW    1
 )
 message(STATUS "Downloading SourceMod...")
 FetchContent_Declare(
 	sourcemod
 	GIT_REPOSITORY https://github.com/alliedmodders/sourcemod.git
 	GIT_TAG        master
+	GIT_SHALLOW    1
 )
 message(STATUS "Downloading TF2 SDK...")
 FetchContent_Declare(
 	hl2sdk
 	GIT_REPOSITORY https://github.com/alliedmodders/hl2sdk.git
 	GIT_TAG        tf2
+	GIT_SHALLOW    1
 )
 FetchContent_MakeAvailable(metamod sourcemod hl2sdk)
 
