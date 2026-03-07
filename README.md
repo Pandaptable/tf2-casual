@@ -11,6 +11,7 @@ Valve server binaries and community server binaries are the same, this means all
 
 The best way to enable it is to fake a matchmaker backend for our community server, resulting in it acting like a Valve Casual server. This is the most hands-off approach causing the server to handle everything **the exact same way** a Valve server would.
 
+Some UI elements on the client will be wrong, this is because the server doesn't have full control over what the client sees, instead the client uses some GC data to set things like competitive high skill door texture, etc. This has no impact on server functionality but keep that in mind if you see things slightly different compared to regular matches.
 
 _Using this extension I was able to replicate the original Afterlife bug causing the round to never end, a Casual server exclusive bug, nobody was able to replicate it on a Community server._
 
